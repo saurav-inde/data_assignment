@@ -49,7 +49,7 @@ All parameters are optional. Dates are inclusive ISO dates within the dataset. D
 5. Coverage expects one record per observed service/region/day. Missing records do not mean zero usage. The source has 241 rows, 238 accepted rows after duplicate and conflict handling, and eight canonical services.
 6. Error rate is sum(errors)/sum(requests), using valid pairs. Missing and zero denominators yield unavailable, never infinity or invented zero. Requests and errors are nonnegative integer counts.
 7. Latency summaries are **means of available daily p95 measurements**, not pooled p95. Raw measurements remain inspectable.
-8. Period comparison uses the preceding equal-length window. Incomplete record baselines suppress investigation signals and headline changes. The charts retain available observations and label partial baselines.
+8. Period comparison uses the preceding equal-length window. Incomplete record baselines suppress investigation signals and headline changes. Charts show only the current period when the baseline or its selected metric is incomplete.
 9. An investigation flag requires an error-rate increase of at least 0.30 percentage points and at least 50% relative to the previous period, with complete record coverage. This is an explained triage heuristic, not a claimed SLO. “No flag” does not mean healthy.
 
 ## Extending it
@@ -67,3 +67,5 @@ The tool is read-only: it recommends investigation and exports evidence; it does
 The test suite verifies duplicate handling, weighted rates, missing metrics, conflicts, actual fixture results, partial periods, scoped filters, dynamically discovered services/regions, and HTTP errors. Run it with `npm test`. See `VERIFICATION.md` for the checks performed on the delivered version.
 
 Codex assisted with implementation and verification. Design choices and limitations are recorded here so the applicant can walk through the code and challenge its assumptions.
+
+The period selector is a dropdown with 7/14/30-day and custom options. Without an investigation flag, the overview starts with metrics and a small status line. “Working normal” indicates no error-rate deterioration flag with a complete comparison; incomplete comparisons instead read “Current period only.”

@@ -16,3 +16,7 @@ No claim is made of live monitoring, real incident root cause, or production loa
 ## UI simplification revision
 
 Reordered the overview around one investigation, removed repeated card decoration, replaced the six-column multi-metric table with four metric views, collapsed the full period chart, and moved export to the footer. Data, date filters, search, sorting, CSV export and service detail remain available. All 12 data/API tests, JavaScript syntax checks, and Worker build passed after the revision. Browser automation still reports disabled, so the new layout has not been visually inspected by the agent.
+
+## Period and status revision
+
+Replaced period buttons with a dropdown, removed the heading eyebrow/subtitle, and replaced non-actionable hero cards with a small status line. Incomplete comparisons omit the baseline plot, legend, tooltips and scale contribution. Node rendering checks covered normal auth-api, full-month current-only, and complete search comparison states. All 12 data/API tests and build/syntax checks passed. These rendering checks are not a browser visual inspection.
