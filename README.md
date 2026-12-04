@@ -20,7 +20,7 @@ npm test
 
 The default view uses the last seven days **in the dataset**, October 24–30, 2026, compared with October 17–23. Search's error rate increased from approximately 0.84% to 2.69%, with slightly lower traffic. Its mean daily p95 also rose. The dashboard proposes an investigation and provides the timeline and daily records. It does not claim an incident's cause or pretend historical data is live.
 
-Three top-level metrics cover volume, reliability, and validated spend. Shared-scale traffic bars compare services; a marker shows prior traffic. Latency sparklines show each service's direction (individually scaled, not suitable for comparing absolute levels). The service explorer contains aligned current/prior charts and exact accepted records. Service and date filters affect every metric; the service-name search and sort affect the landscape table only. CSV export contains accepted records for the selected period, with unavailable values left blank.
+The first screen presents one investigation, then three quiet totals for volume, reliability, and validated spend. The service list shows one measure at a time through Reliability, Latency, Traffic, and Spend tabs. Shared-scale traffic/spend bars compare services; a marker shows the prior period. Error-rate and latency sparklines show each service's direction (individually scaled, not suitable for comparing absolute levels). Additional period charts are collapsed until requested. The service explorer contains aligned current/prior charts and exact accepted records. Service and date filters affect every metric; the service-name search and sort affect the landscape table only. CSV export contains accepted records for the selected period, with unavailable values left blank.
 
 ## Architecture
 

@@ -12,3 +12,7 @@ Checked on December 4, 2026 (Asia/Calcutta).
 - Sites creation originally returned a project ID, but credential renewal and a subsequent Site lookup returned “Sites project not found.” No hosted deployment or public GitHub publication is claimed.
 
 No claim is made of live monitoring, real incident root cause, or production load testing.
+
+## UI simplification revision
+
+Reordered the overview around one investigation, removed repeated card decoration, replaced the six-column multi-metric table with four metric views, collapsed the full period chart, and moved export to the footer. Data, date filters, search, sorting, CSV export and service detail remain available. All 12 data/API tests, JavaScript syntax checks, and Worker build passed after the revision. Browser automation still reports disabled, so the new layout has not been visually inspected by the agent.
