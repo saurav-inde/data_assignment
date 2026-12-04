@@ -16,3 +16,10 @@ dialog{border:1px solid var(--line);border-radius:18px;padding:36px;max-height:9
 
 .period-field select{min-width:140px}.period-status{font-size:.875rem;color:var(--muted);margin:4px 8px 18px}.period-status.normal{color:var(--green)}.period-status+.metrics{margin-top:0}.explore-period[open]>summary{border-bottom:1px solid var(--line)}
 @media(max-width:640px){.period-field select{width:68%}.period-status{margin-left:0}}
+
+/* Secondary exploration is visually separate from the service landscape. */
+.supporting-details{margin-top:64px;padding:0 26px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.supporting-details .explore-period{margin-top:0;border-top:0}
+.supporting-details .quality{border-bottom:0}
+.supporting-details .explore-period>summary,.supporting-details .quality>summary{padding:25px 0}
+@media(max-width:640px){.supporting-details{margin-top:42px;padding:0 18px;border-radius:12px}.supporting-details .explore-period>summary,.supporting-details .quality>summary{padding:22px 0}}
