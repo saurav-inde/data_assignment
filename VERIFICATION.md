@@ -1,22 +1,21 @@
 # Verification
 
-Checked on December 4, 2026 (Asia/Calcutta).
+Reviewed December 4, 2026 (Asia/Calcutta).
 
-- Node test suite passed: normalization, weighted aggregation, fixture-based signals, filtering, dynamic services/regions, and API errors.
-- Browser JavaScript passed `node --check public/app.js`.
-- The Worker artifact built successfully with `npm run build`.
-- `npm start` launched the Node server and printed its local URL without dependency installation.
-- The built Worker API returned the expected search investigation flag, and its HTML route returned the dashboard.
-- After restarting the local server with network permission, the HTTP check returned 200.
-- Browser automation reported “Local browser use is disabled in Work settings.” Visual layout and browser interaction checks remain unverified.
-- Sites creation originally returned a project ID, but credential renewal and a subsequent Site lookup returned “Sites project not found.” No hosted deployment or public GitHub publication is claimed.
+- `npm test`: 15 passing tests covering normalization, weighted metrics, conflicts, missing baselines, dynamic services/regions, HTTP errors, presentation states, and escaping untrusted service names.
+- `node --check public/app.js`: passed.
+- `npm run build`: passed. The generated Worker page and filtered API also passed direct request checks.
+- Local HTTP checks returned 200 and the expected search investigation signal.
+- Extracted the source ZIP into a separate directory and ran `npm start` on a temporary port with no dependency installation. The page returned 200 and the search API returned the expected investigation. The test server was stopped afterward.
+- No runtime or development dependencies were added. Prettier was run once as a pinned external formatting tool; it is not required to run, build, or test the app.
+- Removed unused styles, obsolete click handlers, unused arguments, and repeated comparison-coverage checks. Current UI and data rules are preserved.
 
-No claim is made of live monitoring, real incident root cause, or production load testing.
+## Limits and release status
 
-## UI simplification revision
+Presentation tests run in Node with a small document stub; they do not replace real browser testing. Browser automation is disabled in Work settings, so mobile layout, keyboard navigation, and actual download behavior remain manual release checks. User screenshots informed the visual revisions.
 
-Reordered the overview around one investigation, removed repeated card decoration, replaced the six-column multi-metric table with four metric views, collapsed the full period chart, and moved export to the footer. Data, date filters, search, sorting, CSV export and service detail remain available. All 12 data/API tests, JavaScript syntax checks, and Worker build passed after the revision. Browser automation still reports disabled, so the new layout has not been visually inspected by the agent.
+No public Git repository or hosted deployment has been completed. Sites returned a project ID initially, then reported “Sites project not found” on lookup and credential renewal. Local source and build output are intact.
 
-## Period and status revision
+“Working normal” means the error-rate deterioration rule did not trigger with a complete baseline; it does not establish live health or an SLO pass. The label was retained as requested.
 
-Replaced period buttons with a dropdown, removed the heading eyebrow/subtitle, and replaced non-actionable hero cards with a small status line. Incomplete comparisons omit the baseline plot, legend, tooltips and scale contribution. Node rendering checks covered normal auth-api, full-month current-only, and complete search comparison states. All 12 data/API tests and build/syntax checks passed. These rendering checks are not a browser visual inspection.
+No production load test or one-hour completion claim is made.

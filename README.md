@@ -10,7 +10,7 @@ Requires Node.js 22 or newer. From this directory:
 npm start
 ```
 
-Open http://localhost:3000. No dependency installation, database, API key, or account is needed. `PORT` can override 3000. The local server binds to loopback. Google Fonts are optional; readable system fonts are the fallback.
+Open http://localhost:3000. No dependency installation, database, API key, or account is needed. `PORT` can override 3000. The local server binds to loopback. For a container host, set `HOST=0.0.0.0` and the platform-provided `PORT`. Google Fonts are optional; readable system fonts are the fallback.
 
 ```sh
 npm test
@@ -26,11 +26,13 @@ The first screen presents one investigation, then three quiet totals for volume,
 
 - `service-usage.json`: unchanged supplied fixture.
 - `lib/data.mjs`: pure normalization, period selection, coverage, aggregation, and triage rules.
-- `lib/handler.mjs`: Fetch-based HTTP API shared by local Node and the deployed Worker.
+- `lib/handler.mjs`: Fetch-based HTTP API shared by local Node and the Worker build.
 - `server.mjs`: small Node HTTP adapter and asset loader.
 - `public/`: accessible HTML, responsive CSS, and native JavaScript/SVG UI.
-- `test/data.test.mjs`: meaningful fixtures and API contract tests using the built-in Node runner.
+- `test/`: data/API tests and isolated presentation regression tests using the built-in Node runner.
 - `scripts/build.mjs`: produces a self-contained Cloudflare Worker; local startup does not require this build.
+
+The code keeps three responsibilities separate: data rules, HTTP delivery, and UI presentation. Small functions and a handler that accepts its data/assets are sufficient here; there are no class hierarchies, dependency-injection containers, or speculative service layers.
 
 The no-dependency implementation keeps the one-command run reproducible and the submission easy to inspect. A framework and database would add setup without improving this small read-only workflow. Rendering and calculation logic are separate, so the UI can be replaced without duplicating business rules.
 
