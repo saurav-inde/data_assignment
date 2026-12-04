@@ -2,6 +2,8 @@
 
 A morning operations dashboard: see the most important deterioration, compare it with the prior period, and open the underlying evidence. Built for the SafeAI full-stack take-home using Codex.
 
+Live: https://service-pulse-kappa.vercel.app · Source: https://github.com/saurav-inde/data_assignment
+
 ## Run
 
 Requires Node.js 22 or newer. From this directory:

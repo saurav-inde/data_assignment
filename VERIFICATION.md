@@ -14,7 +14,7 @@ Reviewed December 4, 2026 (Asia/Calcutta).
 
 Presentation tests run in Node with a small document stub; they do not replace real browser testing. Browser automation is disabled in Work settings, so mobile layout, keyboard navigation, and actual download behavior remain manual release checks. User screenshots informed the visual revisions.
 
-No public Git repository or hosted deployment has been completed. Sites returned a project ID initially, then reported “Sites project not found” on lookup and credential renewal. Local source and build output are intact.
+Source is public at https://github.com/saurav-inde/data_assignment and deployed on Vercel at https://service-pulse-kappa.vercel.app (December 4, 2026). Live checks: the page, `app.js` and `style.css` return 200; `/api/dashboard` returns 200 with the Oct 24–30 default and the search investigation; an invalid date and an unknown service return 400; POST returns 405; unknown paths return 404. In the deployed page, changing the service and period filters updated the view and URL with no console errors.
 
 “Working normal” means the error-rate deterioration rule did not trigger with a complete baseline; it does not establish live health or an SLO pass. The label was retained as requested.
 
