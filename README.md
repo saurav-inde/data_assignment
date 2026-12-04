@@ -31,10 +31,15 @@ The first screen presents one investigation, then three quiet totals for volume,
 - `public/`: accessible HTML, responsive CSS, and native JavaScript/SVG UI.
 - `test/`: data/API tests and isolated presentation regression tests using the built-in Node runner.
 - `scripts/build.mjs`: produces a self-contained Cloudflare Worker; local startup does not require this build.
+- `api/dashboard.mjs` and `vercel.json`: Vercel deployment. The function reuses `lib/handler.mjs`; `public/` is served as static files.
 
 The code keeps three responsibilities separate: data rules, HTTP delivery, and UI presentation. Small functions and a handler that accepts its data/assets are sufficient here; there are no class hierarchies, dependency-injection containers, or speculative service layers.
 
 The no-dependency implementation keeps the one-command run reproducible and the submission easy to inspect. A framework and database would add setup without improving this small read-only workflow. Rendering and calculation logic are separate, so the UI can be replaced without duplicating business rules.
+
+## Deployment
+
+The app is deployed on Vercel from `main`. Vercel runs `npm test` as the build step, serves `public/`, and runs `/api/dashboard` as a serverless function using the same handler and data rules as `npm start`.
 
 ## API
 

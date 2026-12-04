@@ -526,7 +526,7 @@ async function load(useInitial = false) {
     }
   }
   try {
-    const response = await fetch("/api/dashboard?" + p);
+    const response = await fetch("api/dashboard?" + p);
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || "Unable to load data");
     if (id !== requestId) return;
@@ -561,7 +561,7 @@ async function load(useInitial = false) {
       `<div class="error-state" role="alert"><h2>We couldn’t load this view.</h2><p>${esc(error.message)}</p><button class="button secondary" id="retry">Reset and try again</button></div>`;
     $("#export").disabled = true;
     $("#retry").onclick = () => {
-      location.href = "/";
+      location.href = "./";
     };
   } finally {
     if (id === requestId) $("#app").removeAttribute("aria-busy");
